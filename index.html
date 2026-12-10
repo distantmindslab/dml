@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>SUPERVOID.CODE — Distant Minds Lab</title>
+  <meta name="description" content="Independent minds. Shared intentions. Writing tools, games and visual production from SUPERVOID.CODE.">
+  <meta property="og:title" content="SUPERVOID.CODE — Distant Minds Lab">
+  <meta property="og:description" content="Independent minds. Shared intentions. Create with AI. Keep your direction.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://distantmindslab.github.io/dml">
+  <meta property="og:image" content="https://distantmindslab.github.io/dml/assets/hypersphere.svg">
+  <link rel="icon" type="image/webp" href="/dml/assets/mobius-logo.webp">
+  <link rel="preload" href="/dml/assets/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="/dml/style.css">
+  <link rel="stylesheet" href="/dml/visuals.css">
+  <script src="/dml/navigation.js" defer></script>
+  <script src="/dml/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Supervoid Code home">
+        <img class="brand-mark mobius-symbol" src="/dml/assets/mobius-logo.webp" width="44" height="30" alt="" aria-hidden="true">
+        <span>SUPERVOID<span class="brand-code">.CODE</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="/dml/distant-stories/">Distant.System</a>
+        <a href="/dml/mag/">Mag</a>
+        <a href="/dml/ethos/">Ethos</a>
+      </nav>
+      <div class="general-menu-wrapper">
+        <button class="general-menu-toggle" type="button" aria-label="Open general menu" aria-expanded="false" aria-controls="general-menu">
+          <img class="mobius-symbol" src="/dml/assets/mobius-logo.webp" width="44" height="30" alt="" aria-hidden="true">
+        </button>
+        <nav id="general-menu" class="general-menu" aria-label="General navigation" hidden>
+          <a href="/dml/#home">Home</a>
+          <a href="/dml/distant-stories/">Distant.System</a>
+          <a href="/dml/mag/">Mag</a>
+          <a href="/dml/ethos/">Ethos</a>
+          <a href="https://supervoideditions.com">Supervoid Editions</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hypersphere" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" focusable="false">
+          <defs>
+            <linearGradient id="hypersphere-ink" x1=".1" y1=".1" x2=".9" y2=".9"><stop stop-color="#aa77ff"/dml/><stop offset=".48" stop-color="#d7ceec"/dml/><stop offset="1" stop-color="#b8ffcf"/dml/></linearGradient>
+            <linearGradient id="hypersphere-mint" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b8ffcf"/dml/><stop offset=".5" stop-color="#d7ceec"/dml/><stop offset="1" stop-color="#aa77ff"/dml/></linearGradient>
+          </defs>
+          <g class="hypersphere-lines" fill="none" stroke="url(#hypersphere-ink)" stroke-width="1.6">
+            <circle cx="400" cy="400" r="278" stroke-width="2"/dml/>
+            <g class="hypersphere-shells"><circle cx="400" cy="400" r="223"/dml/><circle cx="400" cy="400" r="164"/dml/><circle cx="400" cy="400" r="103"/dml/><circle cx="400" cy="400" r="42"/dml/></g>
+            <g class="hypersphere-meridians"><ellipse cx="400" cy="400" rx="278" ry="103"/dml/><ellipse cx="400" cy="400" rx="278" ry="164"/dml/><ellipse cx="400" cy="400" rx="278" ry="223"/dml/><ellipse cx="400" cy="400" rx="103" ry="278"/dml/><ellipse cx="400" cy="400" rx="164" ry="278"/dml/><ellipse cx="400" cy="400" rx="223" ry="278"/dml/></g>
+            <g class="hypersphere-crossings" stroke="url(#hypersphere-mint)"><ellipse cx="400" cy="400" rx="278" ry="103" transform="rotate(45 400 400)"/dml/><ellipse cx="400" cy="400" rx="278" ry="164" transform="rotate(45 400 400)"/dml/><ellipse cx="400" cy="400" rx="278" ry="103" transform="rotate(-45 400 400)"/dml/><ellipse cx="400" cy="400" rx="278" ry="164" transform="rotate(-45 400 400)"/dml/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-copy">
+        <h1 id="hero-title"><span class="hero-title-line">Distant</span><span class="hero-title-line">Minds Lab</span></h1>
+      </div>
+    </section>
+
+    <section class="lab-section section" id="lab" aria-labelledby="lab-title">
+      <div class="container lab-grid">
+        <a class="github-link" href="https://github.com/distantmindslab" target="_blank" rel="noopener noreferrer" aria-label="Distant Minds Lab on GitHub (opens in a new tab)">
+          <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.084-.729.084-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.467-1.334-5.467-5.93 0-1.31.469-2.38 1.236-3.22-.123-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.242 2.873.119 3.176.77.84 1.235 1.91 1.235 3.22 0 4.609-2.807 5.625-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.595 24 12.297c0-6.627-5.373-12-12-12"/dml/></svg>
+          <span class="github-label">GITHUB</span><span class="github-handle">distantmindslab</span>
+        </a>
+        <div class="lab-copy"><h2 id="lab-title">INDEPENDENT MINDS<br>SHARED INTENTIONS</h2><p>We create stories, games and the tools behind them.</p><p>The author’s vision leads. AI expands what’s possible.</p></div>
+      </div>
+    </section>
+
+
+    <section class="projects section container" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">IN THE LAB</h2>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="writing" aria-pressed="false">Creative Writing</button><button class="filter" data-filter="games" aria-pressed="false">Games</button><button class="filter" data-filter="visual" aria-pressed="false">Animations</button><button class="filter" data-filter="sound" aria-pressed="false">Sounds</button><button class="filter" data-filter="tools" aria-pressed="false">Creative Tools</button></div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <div class="project-grid">
+        <article class="project-card" data-category="writing">
+          <a class="project-info project-card-link" href="https://distantmindslab.github.io/logosforge/"><div class="project-meta"><span>CREATIVE WRITING</span></div><h3><img class="logosforge-logo" src="/dml/assets/logosforge.webp" width="76" height="76" alt="Logosforge logo" loading="lazy">Logosforge</h3><p>A writing space. Your stories, your voice.</p></a>
+        </article>
+        <article class="project-card" id="videogames" data-category="games">
+          <a class="project-info project-card-link" href="https://distantmindslab.github.io/supervillained-crusader/"><div class="project-meta"><span>VIDEOGAMES</span></div><h3 class="game-card-title"><span>SUPERVILLAINED</span><img class="zampano-companion" src="/dml/assets/zampano-companion.png" width="40" height="60" alt="" aria-hidden="true" loading="lazy"></h3><p>A bullied Maltese. A medieval dream. A world to reclaim.</p></a>
+        </article>
+        <article class="project-card" data-category="visual">
+          <div class="project-info"><div class="project-meta"><span>SHARING EXPERIENCES</span></div><h3><em>I tell you a story</em></h3><p class="story-card-description">Means to tell a story
+Knowlodge to use AI as Swiss Army knife (not as a brain)
+Don’t lose yr mind....</p></div>
+        </article>
+        <article class="project-card sound-card" id="wavelenghts" data-category="sound" aria-labelledby="wavelenghts-title">
+          <div class="project-info"><div class="project-meta"><span>MUSIC &amp; SOUND</span></div><h3 id="wavelenghts-title"><span>SUPERVOID.<wbr><span class="wavelenghts-accent">WAVELENGHTS</span></span></h3><p>Supersound
+</p><div class="sound-spectrum" aria-hidden="true"><img src="/dml/assets/soundwave-animated.gif" width="900" height="340" alt="" decoding="async" loading="lazy"></div></div>
+        </article>
+        <article class="project-card" id="relativity-render" data-category="tools" aria-labelledby="relativity-title">
+          <div class="project-info"><div class="project-meta"><span>IN DEVELOPMENT...</span></div><h3 id="relativity-title">RELATIVITY RENDER</h3><p>A temerarious project...</p><img class="relativity-logo" src="/dml/assets/relativity-render-lambda.png" width="1254" height="1254" alt="Relativity Render lambda logo" loading="lazy"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach section container" id="approach" aria-labelledby="approach-title">
+      <div class="approach-feature">
+        <div class="approach-copy">
+          <p class="eyebrow mint">OUR SHARED SPIRIT</p>
+          <h2 id="approach-title">Learn how to create with AI<br><span class="gradient-text">Keep your direction</span></h2>
+          <p class="approach-summary">Your vision. Your choices. Your voice.</p>
+        </div>
+        <div class="spirit-media-stage">
+          <video class="spirit-video" width="720" height="720" autoplay muted loop playsinline preload="auto" poster="/dml/assets/shared-spirit-poster.webp" aria-hidden="true">
+            <source src="/dml/assets/shared-spirit.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="principles"><div><span class="principle-icon" aria-hidden="true"><img class="spark-symbol mobius-symbol" src="/dml/assets/mobius-logo.webp" width="44" height="30" alt="" aria-hidden="true"></span><h3>Start with the vision.</h3><p>Know what you want to say.</p></div><div><span class="principle-icon brackets" aria-hidden="true">{ }</span><h3>Direct the tools.</h3><p>Explore. Choose. Refine.</p></div><div><span class="principle-icon" aria-hidden="true">⊕</span><h3>Make your voice clear.</h3><p>Make it unmistakably yours.</p></div></div>
+    </section>
+
+    <section class="universe-section" id="universe" aria-labelledby="universe-title"><div class="container universe-inner"><div><p class="eyebrow">SUPERVOID EDITIONS / DEVELOPMENT &amp; PRODUCTION DIVISION</p><h2 id="universe-title"><span class="universe-line">One big mental supervoid.</span>
+<span class="universe-line universe-tech">This is all very tech..</span>
+<span class="universe-line universe-question">Is it really me?...</span></h2></div></div></section>
+  </main>
+
+  <footer class="site-footer container"><div class="footer-top"><a href="#home" class="brand"><img class="brand-mark mobius-symbol" src="/dml/assets/mobius-logo.webp" width="44" height="30" alt="" aria-hidden="true"><span>SUPERVOID<span class="brand-code">.CODE</span></span></a><a href="#home" class="back-top">Back to top <span aria-hidden="true">+</span></a></div><div class="footer-bottom"><span>© 2026 SUPERVOID.CODE / Supervoid Editions</span><span>Create with AI. Keep your direction.</span></div></footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button class="dialog-close" aria-label="Close project details">×</button><p class="eyebrow mint" id="dialog-category"></p><h2 id="dialog-title"></h2><span class="dialog-state" id="dialog-state"></span><p class="dialog-description" id="dialog-description"></p><div id="dialog-details" class="dialog-details"></div><p class="dialog-release">Built in-house. Release details to follow.</p><button class="button button-mint dialog-back">Close</button></div></dialog>
+</body>
+</html>

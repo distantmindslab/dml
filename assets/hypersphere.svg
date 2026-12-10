@@ -1,0 +1,12 @@
+<svg class="hypersphere" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" focusable="false">
+          <defs>
+            <linearGradient id="hypersphere-ink" x1=".1" y1=".1" x2=".9" y2=".9"><stop stop-color="#aa77ff"/><stop offset=".48" stop-color="#d7ceec"/><stop offset="1" stop-color="#b8ffcf"/></linearGradient>
+            <linearGradient id="hypersphere-mint" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b8ffcf"/><stop offset=".5" stop-color="#d7ceec"/><stop offset="1" stop-color="#aa77ff"/></linearGradient>
+          </defs>
+          <g class="hypersphere-lines" fill="none" stroke="url(#hypersphere-ink)" stroke-width="1.6">
+            <circle cx="400" cy="400" r="278" stroke-width="2"/>
+            <g class="hypersphere-shells"><circle cx="400" cy="400" r="223"/><circle cx="400" cy="400" r="164"/><circle cx="400" cy="400" r="103"/><circle cx="400" cy="400" r="42"/></g>
+            <g class="hypersphere-meridians"><ellipse cx="400" cy="400" rx="278" ry="103"/><ellipse cx="400" cy="400" rx="278" ry="164"/><ellipse cx="400" cy="400" rx="278" ry="223"/><ellipse cx="400" cy="400" rx="103" ry="278"/><ellipse cx="400" cy="400" rx="164" ry="278"/><ellipse cx="400" cy="400" rx="223" ry="278"/></g>
+            <g class="hypersphere-crossings" stroke="url(#hypersphere-mint)"><ellipse cx="400" cy="400" rx="278" ry="103" transform="rotate(45 400 400)"/><ellipse cx="400" cy="400" rx="278" ry="164" transform="rotate(45 400 400)"/><ellipse cx="400" cy="400" rx="278" ry="103" transform="rotate(-45 400 400)"/><ellipse cx="400" cy="400" rx="278" ry="164" transform="rotate(-45 400 400)"/></g>
+          </g>
+        </svg>
