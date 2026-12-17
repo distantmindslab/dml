@@ -187,10 +187,8 @@
 .discord-label{font-size:1.125rem;font-weight:700}
 .discord-status{font-size:.875rem;color:#babdce}
 
-/* The centered question introduces the lab projects at the same display scale. */
-.ai-question-block{margin-bottom:56px}
-#ai-question-title{font-size:clamp(2rem,4vw,3.5rem);color:#ff59dc;font-style:italic;font-synthesis:style;line-height:1.05;text-align:center;white-space:pre-line}
+/* A single-line question sits above the identity at half its former display size. */
+#ai-question-title{font-size:calc(clamp(2rem,4vw,3.5rem) / 2);color:#ff59dc;font-style:italic;font-synthesis:style;line-height:1.3;text-align:center;white-space:nowrap;margin-bottom:24px}
 @media(max-width:560px){
-  #ai-question-title{font-size:clamp(1.4rem,7vw,2.45rem)}
-  .ai-question-block{margin-bottom:36px}
+  #ai-question-title{font-size:calc(clamp(1.4rem,7vw,2.45rem) / 2);margin-bottom:16px}
 }
