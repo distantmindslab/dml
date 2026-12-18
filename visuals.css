@@ -1,4 +1,3 @@
-@font-face{font-family:'Antique Quill';src:url('/dml/assets/pinyon-script.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 /* Flat linework in the lab's violet, silver and mint palette. */
 .mobius-symbol{object-fit:contain;flex-shrink:0;mix-blend-mode:screen}
 .brand .mobius-symbol{width:44px;height:30px}
@@ -193,10 +192,10 @@
 .hero-stage{position:relative;display:flex;align-items:center;min-height:500px;isolation:isolate}
 .hero-copy{font-size:min(var(--hero-display-size),9cqw)}
 #hero-title{font-size:1em}
-/* Natural script advances keep both handwritten lines aligned to Minds Lab. */
-#ai-question-title{width:max-content;max-width:100%;margin-bottom:24px;font-family:'Antique Quill',cursive;font-weight:400;font-size:calc(1em * 594.109375 / 111.24 * 100 / 598.71875);color:#ff59dc;font-style:normal;font-synthesis:none;line-height:1.28;letter-spacing:0;font-kerning:normal;text-align:left}
-#ai-question-title>span{display:block;width:max-content;white-space:nowrap;letter-spacing:0}
-#ai-question-title>span+span{font-size:calc(1em * 598.71875 / 674.734375)}
+/* Natural display advances keep both question lines aligned to Minds Lab. */
+#ai-question-title{width:max-content;max-width:100%;margin-bottom:24px;font-family:'Lab Display','Arial Black',sans-serif;font-weight:400;font-size:calc(1em * 594.109375 / 758.1875);color:#ff59dc;font-style:italic;font-synthesis:style;line-height:1.12;letter-spacing:-.025em;text-align:left}
+#ai-question-title>span{display:block;width:max-content;white-space:nowrap;letter-spacing:-.025em}
+#ai-question-title>span+span{font-size:calc(1em * 758.1875 / 1162.84375)}
 @media(min-width:1500px){.hero-stage{min-height:540px}}
 @media(max-width:1150px){.hero{--hero-display-size:clamp(4.5rem,10vw,7.5rem)}}
 @media(max-width:860px){.hero{--hero-display-size:clamp(3.6rem,11.8vw,7rem)}.hero-stage{min-height:440px}}
