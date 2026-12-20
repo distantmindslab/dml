@@ -1,38 +1,15 @@
 'use strict';
 
-const filters = [...document.querySelectorAll('.filter')];
-const cards = [...document.querySelectorAll('#projects .project-card')];
-function filterProjects(category) {
-  filters.forEach(filter => {
-    const active = filter.dataset.filter === category;
-    filter.classList.toggle('active', active);
-    filter.setAttribute('aria-pressed', String(active));
-  });
-  cards.forEach(card => { card.hidden = category !== 'all' && card.dataset.category !== category; });
-  const visible = cards.filter(card => !card.hidden).length;
-  document.querySelector('#filter-status').textContent = `${visible} ${visible === 1 ? 'project' : 'projects'} shown.`;
-}
-filters.forEach(button => button.addEventListener('click', () => filterProjects(button.dataset.filter)));
-
+// Keep existing links to renamed project sections working.
 const legacyProjectHashes = {
   '#supersound': '#wavelenghts',
   '#creative-tools': '#relativity-render'
 };
-function revealLinkedProject(hash) {
-  const canonicalHash = legacyProjectHashes[hash] || hash;
-  const target = document.getElementById(canonicalHash.slice(1));
-  if (!cards.includes(target) || !target.hidden) return;
-  filterProjects('all');
-  return target;
-}
-document.querySelectorAll('a[href^="/dml/#"],a[href^="#"]').forEach(link => {
-  link.addEventListener('click', () => revealLinkedProject(link.hash));
-});
 function revealCurrentProject() {
   const replacement = legacyProjectHashes[window.location.hash];
-  if (replacement) history.replaceState(null, '', replacement);
-  const revealed = revealLinkedProject(window.location.hash);
-  if (replacement || revealed) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  if (!replacement) return;
+  history.replaceState(null, '', replacement);
+  document.getElementById(replacement.slice(1))?.scrollIntoView();
 }
 window.addEventListener('hashchange', revealCurrentProject);
 revealCurrentProject();

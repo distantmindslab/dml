@@ -44,22 +44,16 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
         console.log(`PASS ${viewport.width}px /${route}: page, layout, menu, home navigation`);
       }
       await page.goto(base, { waitUntil: 'networkidle' });
-      const categories = await page.locator('#projects .project-card').evaluateAll(cards => cards.map(card => card.dataset.category));
-      const filters = await page.locator('.filter').evaluateAll(buttons => buttons.map(button => button.dataset.filter));
-      for (const category of filters) {
-        await page.locator(`.filter[data-filter="${category}"]`).click();
-        const expected = category === 'all' ? categories.length : categories.filter(value => value === category).length;
-        assert.equal(await page.locator('#projects .project-card:visible').count(), expected, category);
-        assert.equal(await page.locator(`.filter[data-filter="${category}"]`).getAttribute('aria-pressed'), 'true');
-        assert.equal(await page.locator('#filter-status').innerText(), `${expected} ${expected === 1 ? 'project' : 'projects'} shown.`);
-      }
+      assert.equal(await page.locator('#projects .filter-bar').count(), 0);
+      assert.equal(await page.locator('#projects .project-card:visible').count(), 6);
+      assert.equal(await page.locator('#relativity-render p').innerText(), 'A temerarious project');
+      assert.equal(await page.locator('#antistasis p').innerText(), 'Antidote');
       await page.evaluate(() => { location.hash = 'supersound'; });
       await page.waitForURL(base + '#wavelenghts');
       assert.equal(await page.locator('#wavelenghts').isVisible(), true);
       await page.evaluate(() => { location.hash = 'creative-tools'; });
       await page.waitForURL(base + '#relativity-render');
       assert.equal(await page.locator('#relativity-render').isVisible(), true);
-      await page.locator('.filter[data-filter="all"]').click();
       await page.locator('.spirit-video').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => {
         const video = document.querySelector('.spirit-video');
@@ -67,7 +61,7 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
       });
       await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
       assert.deepEqual(errors, [], 'browser errors or missing resources');
-      console.log(`PASS ${viewport.width}px filters, legacy anchors, images, fonts, video; no browser errors`);
+      console.log(`PASS ${viewport.width}px project grid, legacy anchors, images, fonts, video; no browser errors`);
       await page.close();
     }
   } finally {
