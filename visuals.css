@@ -202,7 +202,8 @@
 @media(max-width:560px){
   .hero{--hero-display-size:clamp(2.6rem,15.6vw,5.25rem)}
   .hero-stage{min-height:400px;align-items:flex-start}
-  .hero-copy{padding-top:32px}
+  /* Fit the longer identity line to the available phone width. */
+  .hero-copy{font-size:calc(100cqw * 111.24 / 594.109375);padding-top:32px}
   #ai-question-title{margin-top:16px}
   .hero-stage{flex-direction:column;align-items:stretch}
   .hero-copy{order:0;padding-bottom:24px}
