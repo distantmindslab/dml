@@ -187,15 +187,15 @@
 .discord-label{font-size:1.125rem;font-weight:700}
 .discord-status{font-size:.875rem;color:#babdce}
 
-/* Both question lines match the width of the identity's longer line. */
+/* Hero typography and the compact question in the lab statement. */
 .hero{display:block;container-type:inline-size;--hero-display-size:clamp(4.5rem,10vw,8.75rem)}
 .hero-stage{position:relative;display:flex;align-items:center;min-height:500px;isolation:isolate}
 .hero-copy{font-size:min(var(--hero-display-size),9cqw)}
 #hero-title{font-size:1em}
-/* Natural display advances keep both question lines aligned to Minds Lab. */
-#ai-question-title{width:max-content;max-width:100%;margin-bottom:24px;font-family:'Lab Display','Arial Black',sans-serif;font-weight:400;font-size:calc(1em * 594.109375 / 758.1875);color:#ff59dc;font-style:italic;font-synthesis:style;line-height:1.12;letter-spacing:-.025em;text-align:left}
-#ai-question-title>span{display:block;width:max-content;white-space:nowrap;letter-spacing:-.025em}
-#ai-question-title>span+span{font-size:calc(1em * 758.1875 / 1162.84375)}
+/* Natural advances keep the longer second phrase within the same line width. */
+#ai-question-title{width:max-content;max-width:100%;margin:24px 0 0;font-family:'Lab Display','Arial Black',sans-serif;font-weight:400;font-size:clamp(2rem,4vw,3rem);color:#ff59dc;font-style:italic;font-synthesis:style;line-height:1.12;letter-spacing:-.025em;text-align:left}
+#ai-question-title>span{display:block;width:max-content;max-width:100%;margin-inline:0;white-space:nowrap;letter-spacing:-.025em}
+#ai-question-title>span+span{font-size:max(.875rem,calc(1em * 681.609375 / 1636.234375))}
 @media(min-width:1500px){.hero-stage{min-height:540px}}
 @media(max-width:1150px){.hero{--hero-display-size:clamp(4.5rem,10vw,7.5rem)}}
 @media(max-width:860px){.hero{--hero-display-size:clamp(3.6rem,11.8vw,7rem)}.hero-stage{min-height:440px}}
@@ -203,7 +203,7 @@
   .hero{--hero-display-size:clamp(2.6rem,15.6vw,5.25rem)}
   .hero-stage{min-height:400px;align-items:flex-start}
   .hero-copy{padding-top:32px}
-  #ai-question-title{margin-bottom:16px}
+  #ai-question-title{margin-top:16px}
   .hero-stage{flex-direction:column;align-items:stretch}
   .hero-copy{order:0;padding-bottom:24px}
   .hero-art{position:relative;inset:auto;order:1;width:100%;margin-bottom:20px}
