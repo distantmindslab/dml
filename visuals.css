@@ -155,6 +155,7 @@
 .desktop-nav a,.general-menu a[href="/dml/distant-stories/"],.general-menu a[href="/dml/mag/"],.general-menu a[href="/dml/ethos/"]{font-weight:700}
 .general-menu a[href="/dml/#home"]{color:#fff}
 .general-menu a[href="https://supervoideditions.com"]{color:#61e8ff}
+.general-menu a[href="/dml/antistasis/"]{color:#ff334d}
 
 /* Give the desktop title and sphere a little more breathing room. */
 @media(min-width:861px){.hero-art{transform:translateX(48px)}}

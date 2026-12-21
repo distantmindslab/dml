@@ -19,7 +19,8 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
           errors.push(`${response.status()} ${response.url()}`);
         }
       });
-      for (const route of ['', 'distant-stories/', 'mag/', 'ethos/']) {
+      const projects = ['relativity-render', 'antistasis'];
+      for (const route of ['', 'distant-stories/', 'mag/', 'ethos/', ...projects.map(id => id + '/')]) {
         const response = await page.goto(base + route, { waitUntil: 'networkidle' });
         assert.equal(response.status(), 200, route || 'home');
         await page.evaluate(() => document.fonts.ready);
@@ -32,13 +33,15 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
         await toggle.click();
         assert.equal(await menu.isVisible(), true);
         assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+        const antistasis = menu.getByRole('link', { name: 'ANTISTASIS', exact: true });
+        assert.equal(await antistasis.evaluate(link => link.href), base + 'antistasis/');
         await page.keyboard.press('Escape');
         assert.equal(await menu.isVisible(), false);
         assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
         await toggle.focus();
         await page.keyboard.press('ArrowDown');
         assert.equal(await menu.isVisible(), true);
-        await menu.getByRole('link', { name: 'Home', exact: true }).click();
+        await menu.getByRole('link', { name: 'HOME', exact: true }).click();
         await page.waitForURL(base + '#home');
         assert.equal(await menu.isVisible(), false);
         console.log(`PASS ${viewport.width}px /${route}: page, layout, menu, home navigation`);
@@ -46,8 +49,17 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
       await page.goto(base, { waitUntil: 'networkidle' });
       assert.equal(await page.locator('#projects .filter-bar').count(), 0);
       assert.equal(await page.locator('#projects .project-card:visible').count(), 6);
-      assert.equal(await page.locator('#relativity-render p').innerText(), 'A temerarious project');
-      assert.equal(await page.locator('#antistasis p').innerText(), 'Antidote');
+      assert.equal(await page.locator('#relativity-render p').innerText(), 'A temerarious project ...');
+      assert.equal(await page.locator('#antistasis p').innerText(), 'Antidote against the stagnation of thought');
+      for (const id of projects) {
+        await page.locator(`#${id} .project-card-link`).click();
+        await page.waitForURL(base + id + '/');
+        const canonical = await page.locator('meta[property="og:url"]').getAttribute('content');
+        assert.equal(canonical, 'https://distantmindslab.github.io/dml/' + id + '/');
+        assert.equal(await page.locator('.project-page').isVisible(), true);
+        await page.getByRole('link', { name: 'Back to the lab' }).click();
+        await page.waitForURL(base + '#' + id);
+      }
       await page.evaluate(() => { location.hash = 'supersound'; });
       await page.waitForURL(base + '#wavelenghts');
       assert.equal(await page.locator('#wavelenghts').isVisible(), true);

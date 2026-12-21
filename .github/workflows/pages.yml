@@ -23,8 +23,8 @@ jobs:
       - name: Prepare static website
         run: |
           mkdir _site
-          cp index.html style.css visuals.css app.js navigation.js .nojekyll _site/
-          cp -R assets distant-stories mag ethos _site/
+          cp index.html style.css visuals.css project-pages.css app.js navigation.js .nojekyll _site/
+          cp -R assets distant-stories mag ethos relativity-render antistasis _site/
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:

@@ -3,7 +3,8 @@
 Static copy of https://supervoid-code.fope-arcano.chatgpt.site/.
 The original HTML, CSS, JavaScript, fonts, images, and video are preserved.
 Internal paths and social metadata point to this repository's GitHub Pages address.
-External project links and the three original “Coming soon” pages are unchanged.
+Relativity Render and Antistasis have dedicated project pages alongside the
+external project links and the three original “Coming soon” pages.
 
 Public site: https://distantmindslab.github.io/dml/
 
@@ -17,7 +18,8 @@ python3 -m http.server 3000 --bind 0.0.0.0 --directory /workspace
 
 Visit `/dml/` on the local server. Serving the parent directory preserves the
 same `/dml/` base path used by GitHub Pages. The pages are `/dml/`,
-`/dml/distant-stories/`, `/dml/mag/`, and `/dml/ethos/`.
+`/dml/relativity-render/`, `/dml/antistasis/`, `/dml/distant-stories/`,
+`/dml/mag/`, and `/dml/ethos/`.
 
 ## Deployment
 
