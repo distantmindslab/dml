@@ -103,7 +103,7 @@
   #projects-title,#magazine-title{font-size:clamp(1.4rem,7vw,2.45rem)}
 }
 
-/* Six projects share a compact grid with room for their titles and companion marks. */
+/* Projects share a compact grid with room for their titles and companion marks. */
 .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .project-info{display:flex;flex-direction:column;height:100%}
 .project-info>.text-button{align-self:flex-start;margin-top:auto}
@@ -227,3 +227,11 @@
 .vision-lines{white-space:pre-line}
 @media(max-width:860px){.approach-copy{--approach-display-size:clamp(3.2rem,7.2vw,6.1rem);--approach-display-spacing:-.065em;--approach-display-leading:1.01}}
 @media(max-width:560px){.approach-copy{--approach-display-size:clamp(2.6rem,10.6vw,4rem);--approach-display-spacing:-.055em;--approach-display-leading:1.05}}
+
+/* The lab statement now belongs directly to the hero identity. */
+.hero-lab-copy{margin-top:32px;max-width:100%;font-size:1rem}
+.hero-lab-copy>p:not(.eyebrow){max-width:100%}
+.hero-lab-copy h2{margin-bottom:12px}
+@media(min-width:561px) and (max-width:860px){.hero-lab-copy #lab-title{font-size:clamp(1.8rem,3.7vw,2.7rem)}}
+
+.outliner-logo{width:64px;height:64px;object-fit:contain;flex-shrink:0}

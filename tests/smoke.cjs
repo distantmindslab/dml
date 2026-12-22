@@ -26,6 +26,9 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.locator('h1').count(), 1);
         assert(await page.locator('h1').innerText());
+        if (route === 'antistasis/') {
+          assert.equal(await page.locator('#ai-question-title').isVisible(), true);
+        }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
         const menu = page.locator('#general-menu');
         const toggle = page.locator('.general-menu-toggle');
@@ -47,8 +50,11 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
         console.log(`PASS ${viewport.width}px /${route}: page, layout, menu, home navigation`);
       }
       await page.goto(base, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('#home #lab-title').isVisible(), true);
+      assert.equal(await page.locator('#ai-question-title').count(), 0);
       assert.equal(await page.locator('#projects .filter-bar').count(), 0);
-      assert.equal(await page.locator('#projects .project-card:visible').count(), 6);
+      assert.equal(await page.locator('#projects .project-card:visible').count(), 7);
+      assert.equal(await page.locator('#outliner a').getAttribute('href'), 'https://github.com/distantmindslab/outliner');
       assert.equal(await page.locator('#relativity-render p').innerText(), 'A temerarious project ...');
       assert.equal(await page.locator('#antistasis p').innerText(), 'Antidote against the stagnation of thought');
       for (const id of projects) {
