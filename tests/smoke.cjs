@@ -27,7 +27,10 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
         assert.equal(await page.locator('h1').count(), 1);
         assert(await page.locator('h1').innerText());
         if (route === 'antistasis/') {
-          assert.equal(await page.locator('#ai-question-title').isVisible(), true);
+          assert.equal(await page.locator('#ai-question-title').count(), 0);
+          const manifesto = page.getByRole('img', { name: /ANTISTASIS manifesto/ });
+          assert.equal(await manifesto.isVisible(), true);
+          await manifesto.evaluate(img => img.decode());
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
         const menu = page.locator('#general-menu');
