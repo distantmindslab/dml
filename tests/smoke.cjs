@@ -28,9 +28,19 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
         assert(await page.locator('h1').innerText());
         if (route === 'antistasis/') {
           assert.equal(await page.locator('#ai-question-title').count(), 0);
-          const manifesto = page.getByRole('img', { name: /ANTISTASIS manifesto/ });
-          assert.equal(await manifesto.isVisible(), true);
-          await manifesto.evaluate(img => img.decode());
+          const narrow = viewport.width <= 992;
+          const posters = page.locator('.manifesto-posters img');
+          assert.equal(await posters.count(), 3);
+          await posters.evaluateAll(images => Promise.all(images.map(img => img.decode())));
+          assert.equal(await page.locator('.manifesto-posters').isVisible(), !narrow);
+          assert.equal(await page.locator('.manifesto-index').isVisible(), narrow);
+          const reader = page.locator('.manifesto-text');
+          assert.equal(await reader.isVisible(), narrow);
+          if (!narrow) await page.locator('.antistasis-manifesto summary').click();
+          assert.equal(await reader.locator('section:visible').count(), 3);
+          await page.getByRole('link', { name: 'Read the essay' }).click();
+          await page.waitForURL(base + route + '#essay');
+          assert.equal(await page.locator('#essay').isVisible(), true);
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
         const menu = page.locator('#general-menu');

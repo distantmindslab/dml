@@ -1,0 +1,150 @@
+.antistasis-page .project-page-intro a {
+  display: inline-block;
+  margin-left: 1em;
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.antistasis-manifesto {max-width: none}
+.manifesto-posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #000;
+}
+.manifesto-posters a {display: block; cursor: zoom-in}
+.manifesto-posters a:focus-visible {outline-offset: -2px}
+.antistasis-manifesto details {margin-top: 1rem}
+.antistasis-manifesto summary {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: .95rem;
+  padding: .5rem 0;
+  cursor: pointer;
+}
+.antistasis-manifesto summary:focus-visible {outline: 2px solid var(--mint); outline-offset: 3px}
+.antistasis-manifesto summary:hover, .antistasis-page .project-page-intro a:hover {color: var(--white)}
+.manifesto-text {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.manifesto-text h2 {font: 700 1.125rem/1.35 monospace; letter-spacing: 0}
+.manifesto-text section:nth-child(2) h2 {color: #4fff32}
+.manifesto-text section:nth-child(3) h2 {color: #ff16d8}
+.manifesto-text ol {padding-left: 2rem; list-style-type: decimal-leading-zero; line-height: 1.55}
+.manifesto-text li {margin-bottom: .85em; padding-left: .35em}
+.manifesto-text li::marker {color: #90b2d8; font-family: monospace}
+.manifesto-text p {color: var(--muted); font-size: .925rem}
+.antistasis-description h2 {text-wrap: balance}
+.antistasis-description p {text-wrap: pretty}
+.manifesto-index, .poster-original, .manifesto-text h2 small {display: none}
+
+@font-face {
+  font-family: 'Manifesto Mono';
+  src: url('DejaVuSansMono-Bold.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Reflow the existing transcripts on smaller screens. */
+@media (max-width: 62rem) {
+  .manifesto-posters, .antistasis-manifesto summary {display: none}
+  .antistasis-manifesto {max-width: 36rem; margin-top: 1.25rem}
+  .antistasis-manifesto details {margin: 0}
+  .manifesto-index {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem .65rem;
+    font-weight: 700;
+    font-size: 1rem;
+    padding-bottom: .6rem;
+  }
+  .manifesto-index a, .poster-original {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .26em;
+  }
+  .manifesto-index a:nth-child(2) {color: #4fff32}
+  .manifesto-index a:nth-child(3) {color: #ff16d8}
+  .manifesto-text {
+    display: block;
+    padding: 0;
+    border: 0;
+    font: 700 clamp(1.0625rem, 3.5vw, 1.25rem)/1.44 'Manifesto Mono', monospace;
+    overflow-wrap: anywhere;
+  }
+  .manifesto-text section {
+    background: #000;
+    padding: 1.2rem 0 1.1rem;
+    scroll-margin-top: 1rem;
+    box-shadow: -1rem 0 #000, 1rem 0 #000;
+  }
+  .manifesto-text section + section {margin-top: 2rem}
+  .manifesto-text h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .45rem;
+    font: 700 clamp(1.45rem, 6.65vw, 2.45rem)/1.2 'Manifesto Mono', monospace;
+    border-bottom: 1px solid #96b7ae;
+    padding-bottom: .85rem;
+  }
+  .manifesto-text h2 span::before {content: '>'; color: #00e7ae; margin-right: .25em}
+  .manifesto-text h2 span::after {
+    content: '';
+    display: inline-block;
+    height: .8em;
+    width: .45em;
+    margin-left: .1em;
+    background: #00e7ae;
+    vertical-align: -.035em;
+  }
+  .manifesto-text h2 small {display: inline; font-size: .875rem; color: #90b2d8}
+  .manifesto-text ol {
+    margin: 1.25rem 0 .45rem;
+    padding: 0;
+    line-height: inherit;
+    list-style: none;
+    counter-reset: principle;
+  }
+  .manifesto-text li {
+    position: relative;
+    margin: 0 0 1.15em 1.78em;
+    border-left: 1px solid #aad1c6;
+    padding-left: .66em;
+    counter-increment: principle;
+  }
+  .manifesto-text li::before {
+    content: counter(principle, decimal-leading-zero);
+    position: absolute;
+    left: -1.78em;
+    color: #90b2d8;
+  }
+  .manifesto-text li:last-child {margin-bottom: 0}
+  .manifesto-text p {margin: 1rem 0 .25rem; font: 400 .9375rem/1.5 var(--font); color: #bdbdc6}
+  .poster-original {font: 500 .9375rem/1.5 var(--font); color: #c9c9d2}
+  .ink-mint {color: #00e7ae}
+  .ink-cyan {color: #11def6}
+  .ink-violet {color: #ed8dfc}
+  .ink-orange {color: #ffb03d}
+  .ink-yellow {color: #fff34f}
+  .ink-green {color: #53ff23}
+  .ink-lime {color: #7ff634}
+  .ink-red {color: #ff5656}
+  .ink-fuchsia {color: #ff16d8}
+}
+@media (max-width: 42rem) {
+  .antistasis-page .project-page-intro a {display: block; width: fit-content; margin: .5em 0 0}
+  .antistasis-description {margin-top: 2rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior: auto}
+}
