@@ -32,13 +32,27 @@
   border-bottom: 1px solid var(--line);
 }
 .manifesto-text h2 {font: 700 1.125rem/1.35 monospace; letter-spacing: 0}
-.manifesto-text section:nth-child(2) h2 {color: #4fff32}
-.manifesto-text section:nth-child(3) h2 {color: #ff16d8}
+#wayfarer-heading {color: #4fff32}
+#remixer-heading {color: #ff16d8}
 .manifesto-text ol {padding-left: 2rem; list-style-type: decimal-leading-zero; line-height: 1.55}
 .manifesto-text li {margin-bottom: .85em; padding-left: .35em}
 .manifesto-text li::marker {color: #90b2d8; font-family: monospace}
 .manifesto-text p {color: var(--muted); font-size: .925rem}
-.antistasis-description h2 {text-wrap: balance}
+.antistasis-description > h2 {
+  margin-top: 0;
+  font: 400 clamp(1.75rem, 5.4vw, 3rem)/1.12 'Lab Display', 'Arial Black', sans-serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.antistasis-description > p a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.antistasis-description > p a:hover {color: var(--white)}
+.essay-insert:empty {display: none}
+.essay-insert:empty + p {margin-top: 24px}
 .antistasis-description p {text-wrap: pretty}
 .manifesto-index, .poster-original, .manifesto-text h2 small {display: none}
 
@@ -71,8 +85,8 @@
     text-decoration-thickness: 1px;
     text-underline-offset: .26em;
   }
-  .manifesto-index a:nth-child(2) {color: #4fff32}
-  .manifesto-index a:nth-child(3) {color: #ff16d8}
+  .manifesto-index a[href="#wayfarer-manifesto"] {color: #4fff32}
+  .manifesto-index a[href="#remixer-manifesto"] {color: #ff16d8}
   .manifesto-text {
     display: block;
     padding: 0;
@@ -80,6 +94,8 @@
     font: 700 clamp(1.0625rem, 3.5vw, 1.25rem)/1.44 'Manifesto Mono', monospace;
     overflow-wrap: anywhere;
   }
+  .essay-insert {max-width: 36rem; margin: 2rem auto}
+  .essay-insert h2 {margin: 0}
   .manifesto-text section {
     background: #000;
     padding: 1.2rem 0 1.1rem;
@@ -115,6 +131,7 @@
     list-style: none;
     counter-reset: principle;
   }
+  .essay-insert ol {margin-top: .75rem}
   .manifesto-text li {
     position: relative;
     margin: 0 0 1.15em 1.78em;

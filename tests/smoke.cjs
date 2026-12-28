@@ -34,13 +34,16 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
           await posters.evaluateAll(images => Promise.all(images.map(img => img.decode())));
           assert.equal(await page.locator('.manifesto-posters').isVisible(), !narrow);
           assert.equal(await page.locator('.manifesto-index').isVisible(), narrow);
-          const reader = page.locator('.manifesto-text');
+          const reader = page.locator('.antistasis-manifesto .manifesto-text');
           assert.equal(await reader.isVisible(), narrow);
           if (!narrow) await page.locator('.antistasis-manifesto summary').click();
-          assert.equal(await reader.locator('section:visible').count(), 3);
+          assert.equal(await reader.locator('section:visible').count(), narrow ? 1 : 3);
+          const inserts = page.locator('#essay .essay-insert section:visible');
+          assert.deepEqual(await inserts.evaluateAll(sections => sections.map(s => s.id)),
+            narrow ? ['remixer-manifesto', 'wayfarer-manifesto'] : []);
           await page.getByRole('link', { name: 'Read the essay' }).click();
           await page.waitForURL(base + route + '#essay');
-          assert.equal(await page.locator('#essay').isVisible(), true);
+          assert.equal(await page.locator('#essay-title').innerText(), 'Don’t let me down');
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
         const menu = page.locator('#general-menu');
