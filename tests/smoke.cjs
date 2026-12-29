@@ -69,8 +69,10 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
       assert.equal(await page.locator('#home #lab-title').isVisible(), true);
       assert.equal(await page.locator('#ai-question-title').count(), 0);
       assert.equal(await page.locator('#projects .filter-bar').count(), 0);
-      assert.equal(await page.locator('#projects .project-card:visible').count(), 7);
-      assert.equal(await page.locator('#outliner a').getAttribute('href'), 'https://github.com/distantmindslab/outliner');
+      assert.equal(await page.locator('#projects .project-card:visible').count(), 6);
+      assert.equal(await page.locator('#outliner').count(), 0);
+      assert.deepEqual(await page.locator('#approach-title > span').allTextContents(),
+        ['Create with AI', 'Keep your direction']);
       assert.equal(await page.locator('#relativity-render p').innerText(), 'A temerarious project ...');
       assert.equal(await page.locator('#antistasis p').innerText(), 'Antidote against the stagnation of thought');
       for (const id of projects) {
