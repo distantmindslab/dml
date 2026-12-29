@@ -161,10 +161,10 @@
 @media(min-width:861px){.hero-art{transform:translateX(48px)}}
 
 /* Keep the former section headings at project-card scale. */
-.project-info #wavelenghts-title,.project-info #relativity-title{font-family:'Lab Display','Arial Black',sans-serif;font-weight:400;font-synthesis:none;letter-spacing:-.04em;line-height:1.12}
-.project-info #wavelenghts-title>span{min-width:0;max-width:100%}
+.project-info #wavelengths-title,.project-info #relativity-title{font-family:'Lab Display','Arial Black',sans-serif;font-weight:400;font-synthesis:none;letter-spacing:-.04em;line-height:1.12}
+.project-info #wavelengths-title>span{min-width:0;max-width:100%}
 .projects{--compact-project-title-size:1.25rem}
-.project-info .game-card-title,.project-info #wavelenghts-title,.project-info #relativity-title{font-size:var(--compact-project-title-size)}
+.project-info .game-card-title,.project-info #wavelengths-title,.project-info #relativity-title{font-size:var(--compact-project-title-size)}
 @media(max-width:1150px){.projects{--compact-project-title-size:1.1875rem}}
 @media(max-width:860px){.projects{--compact-project-title-size:1.3125rem}}
 @media(max-width:560px){.projects{--compact-project-title-size:1.5rem}}
@@ -175,8 +175,8 @@
 .magazine-tagline{margin-top:14px;color:#ffe45e;font-family:'Archivo Editorial','Lab Sans',sans-serif;font-size:calc(var(--magazine-title-size) * 2 / 3);font-style:italic;font-weight:400;font-synthesis:none;letter-spacing:-.04em;line-height:1.2;text-wrap:balance}
 @media(max-width:560px){.magazine-heading{--magazine-title-size:clamp(1.4rem,7vw,2.45rem)}}
 
-/* Project branding supplied for WAVELENGHTS and Relativity Render. */
-.wavelenghts-accent{color:#ffe45e}
+/* Project branding supplied for WAVELENGTHS and Relativity Render. */
+.wavelengths-accent{color:#ffe45e}
 .relativity-logo{display:block;width:200px;max-width:100%;height:auto;margin:0 0 20px;mix-blend-mode:lighten}
 
 /* Linked project cards and the author’s three-line description. */

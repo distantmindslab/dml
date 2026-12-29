@@ -2,7 +2,8 @@
 
 // Keep existing links to renamed project sections working.
 const legacyProjectHashes = {
-  '#supersound': '#wavelenghts',
+  '#supersound': '#wavelengths',
+  '#wavelenghts': '#wavelengths',
   '#creative-tools': '#relativity-render'
 };
 function revealCurrentProject() {

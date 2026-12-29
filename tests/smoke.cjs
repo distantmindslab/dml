@@ -81,7 +81,8 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
       assert.equal(await page.locator('#outliner').count(), 0);
       assert.deepEqual(await page.locator('#approach-title > span').allTextContents(),
         ['Create with AI', 'Keep your direction']);
-      assert.equal(await page.locator('#wavelenghts p').innerText(), 'Frequencies from Supervoids');
+      assert.equal(await page.locator('#wavelengths-title').textContent(), 'SUPERVOID.WAVELENGTHS');
+      assert.equal(await page.locator('#wavelengths p').innerText(), 'Frequencies from Supervoids');
       assert.equal(await page.locator('#relativity-render p').innerText(), 'A temerarious project');
       assert.equal(await page.locator('#antistasis p').innerText(), 'Antidote against the stagnation of thought');
       for (const id of projects) {
@@ -93,9 +94,11 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
         await page.getByRole('link', { name: 'Back to the lab' }).click();
         await page.waitForURL(base + '#' + id);
       }
-      await page.evaluate(() => { location.hash = 'supersound'; });
-      await page.waitForURL(base + '#wavelenghts');
-      assert.equal(await page.locator('#wavelenghts').isVisible(), true);
+      for (const hash of ['supersound', 'wavelenghts']) {
+        await page.evaluate(value => { location.hash = value; }, hash);
+        await page.waitForURL(base + '#wavelengths');
+        assert.equal(await page.locator('#wavelengths').isVisible(), true);
+      }
       await page.evaluate(() => { location.hash = 'creative-tools'; });
       await page.waitForURL(base + '#relativity-render');
       assert.equal(await page.locator('#relativity-render').isVisible(), true);
