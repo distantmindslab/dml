@@ -44,6 +44,14 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
           await page.getByRole('link', { name: 'Read the essay' }).click();
           await page.waitForURL(base + route + '#essay');
           assert.equal(await page.locator('#essay-title').innerText(), 'Don’t let me down');
+          const references = page.locator('#essay .stanza .footnote-ref');
+          assert.equal(await references.count(), 12);
+          await references.first().click();
+          const note = page.getByRole('dialog', { name: 'Footnote 1', exact: true });
+          assert.equal(await note.isVisible(), true);
+          await note.locator('.footnote-close').click();
+          assert.equal(await note.isVisible(), false);
+          assert(await references.first().evaluate(button => button === document.activeElement));
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
         const menu = page.locator('#general-menu');
@@ -73,7 +81,8 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
       assert.equal(await page.locator('#outliner').count(), 0);
       assert.deepEqual(await page.locator('#approach-title > span').allTextContents(),
         ['Create with AI', 'Keep your direction']);
-      assert.equal(await page.locator('#relativity-render p').innerText(), 'A temerarious project ...');
+      assert.equal(await page.locator('#wavelenghts p').innerText(), 'Frequencies from Supervoids');
+      assert.equal(await page.locator('#relativity-render p').innerText(), 'A temerarious project');
       assert.equal(await page.locator('#antistasis p').innerText(), 'Antidote against the stagnation of thought');
       for (const id of projects) {
         await page.locator(`#${id} .project-card-link`).click();

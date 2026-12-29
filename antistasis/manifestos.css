@@ -44,15 +44,134 @@
   letter-spacing: -.04em;
   text-wrap: balance;
 }
-.antistasis-description > p a {
+html {scrollbar-gutter: stable}
+.antistasis-description {max-width: 40rem}
+.stanza {margin-top: clamp(2rem, 4vw, 3rem)}
+.stanza h3 {
+  color: #ff59dc;
+  font-size: clamp(1.25rem, 3.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+  text-align: left;
+  text-wrap: balance;
+}
+.verse {
+  margin: 1rem 0 .6rem;
+  font: italic clamp(1rem, 4.15vw, 1.5625rem)/1.55 Georgia, 'Times New Roman', serif;
+}
+/* A wrapped line starts farther in than a new line of verse. */
+.verse em > span {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  padding-inline-start: 1.2em;
+  text-indent: -1.2em;
+  text-wrap: pretty;
+}
+.couplet {
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Each pair shares a baseline. The poem, including its coda, stays in column two. */
+@media (min-width: 48rem) {
+  .antistasis-description {
+    display: grid;
+    max-width: 74rem;
+    grid-template-columns: minmax(0, 1fr) minmax(21.75rem, 1fr);
+    gap: clamp(1.75rem, 2.7vw, 2.375rem) clamp(1.5rem, 9vw - 3rem, 4.5rem);
+  }
+  .antistasis-description > h2, .essay-insert, .stanza {grid-column: 1 / -1}
+  .stanza {
+    display: grid;
+    grid-template-columns: inherit;
+    column-gap: inherit;
+    align-items: baseline;
+    margin: 0;
+  }
+  .stanza h3 {
+    font-size: clamp(1.3125rem, 2.4vw, 2rem);
+    line-height: 1.15;
+  }
+  .verse {
+    grid-column: 2;
+    margin: 0;
+    font-size: clamp(1rem, 1.95vw, 1.5625rem);
+  }
+}
+
+.verse-end {white-space: nowrap}
+.verse-end sup {
+  font-size: max(.75rem, .6em);
+  line-height: 0;
+  vertical-align: super;
+  margin-inline-start: .2em;
+}
+.footnote-ref {
+  position: relative;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: 700 1em/1 var(--font);
+  color: #ff59dc;
+  text-indent: 0;
+}
+/* Keep a generous tap target without taking up space on the line. */
+.footnote-ref::after {
+  content: '';
+  position: absolute;
+  width: 2.5rem;
+  height: 2.5rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.footnote-ref:hover, .footnote-ref:focus-visible {text-decoration: underline}
+.footnote-ref:focus-visible {outline-color: currentColor; outline-offset: 3px}
+html:has(.footnote[open]) {overflow: hidden}
+.footnote[open] {
+  display: flex;
+  flex-direction: column;
+  max-width: 42rem;
+  max-height: min(80dvh, 52rem);
+  overflow: hidden;
+  border-color: #49494f;
+  --inset: clamp(1.125rem, 4vw, 2rem);
+}
+.footnote-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: .6rem .875rem .6rem var(--inset);
+  border-bottom: 1px solid #303037;
+}
+.footnote-bar h4 {margin: 0; color: var(--mint); font-size: 1.0625rem; font-weight: 500}
+.footnote-close {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border-radius: 50%;
+  font: 400 1.75rem/1 Arial, sans-serif;
+}
+.footnote-close:hover {background: #303037}
+.footnote-close:focus-visible, .footnote-body:focus-visible {outline: 2px solid var(--mint); outline-offset: -3px}
+.footnote-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem var(--inset) 1.75rem;
+  font: 400 clamp(1.0625rem, 1.6vw, 1.1875rem)/1.65 var(--font);
+}
+.footnote-body a {
   color: var(--mint);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .2em;
 }
-.antistasis-description > p a:hover {color: var(--white)}
+.footnote-body a:hover {color: var(--white)}
 .essay-insert:empty {display: none}
-.essay-insert:empty + p {margin-top: 24px}
 .antistasis-description p {text-wrap: pretty}
 .manifesto-index, .poster-original, .manifesto-text h2 small {display: none}
 
@@ -161,6 +280,7 @@
 @media (max-width: 42rem) {
   .antistasis-page .project-page-intro a {display: block; width: fit-content; margin: .5em 0 0}
   .antistasis-description {margin-top: 2rem}
+  .verse {letter-spacing: -.0125em}
 }
 @media (prefers-reduced-motion: reduce) {
   html {scroll-behavior: auto}
