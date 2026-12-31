@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>ALMOST-C — SUPERVOID.CODE Videogames</title>
+  <meta name="description" content="Race a particle beam through ten neon tunnels inspired by CERN’s accelerators. Get ALMOST-C for Android or check iOS availability.">
+  <meta property="og:title" content="ALMOST-C — SUPERVOID.CODE">
+  <meta property="og:description" content="A cyberpunk arcade racer from Distant Minds Lab. Steer a particle beam from LINAC4 to the Large Hadron Collider.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://distantmindslab.github.io/dml/almost-c/">
+  <meta property="og:image" content="https://distantmindslab.github.io/dml/almost-c/accelerator.webp">
+  <link rel="canonical" href="https://distantmindslab.github.io/dml/almost-c/">
+  <link rel="icon" type="image/webp" href="/dml/assets/mobius-logo.webp">
+  <link rel="preload" href="/dml/assets/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/dml/style.css">
+  <link rel="stylesheet" href="/dml/visuals.css">
+  <link rel="stylesheet" href="/dml/almost-c/race.css">
+  <script src="/dml/navigation.js" defer></script>
+  <script src="/dml/almost-c/course.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/dml/#home" class="brand" aria-label="Supervoid Code home">
+        <img class="brand-mark mobius-symbol" src="/dml/assets/mobius-logo.webp" width="44" height="30" alt="" aria-hidden="true">
+        <span>SUPERVOID<span class="brand-code">.CODE</span></span>
+      </a>
+      <div class="general-menu-wrapper">
+        <button class="general-menu-toggle" type="button" aria-label="Open general menu" aria-expanded="false" aria-controls="general-menu">
+          <img class="mobius-symbol" src="/dml/assets/mobius-logo.webp" width="44" height="30" alt="" aria-hidden="true">
+        </button>
+        <nav id="general-menu" class="general-menu" aria-label="General navigation" hidden>
+          <a href="/dml/#home">HOME</a>
+          <a href="https://supervoideditions.com">SUPERVOID EDITIONS</a>
+          <a href="/dml/videogames/">VIDEOGAMES</a>
+          <a href="/dml/antistasis/">ANTISTASIS</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="race-hero" aria-labelledby="race-title">
+      <img class="race-art" src="/dml/almost-c/accelerator.webp" width="1536" height="1024" fetchpriority="high" alt="">
+      <div class="container">
+        <div class="race-intro">
+          <p class="race-kicker">Arcade racer</p>
+          <h1 id="race-title">ALMOST<span>-C</span></h1>
+          <p class="race-lead">Steer a particle beam through ten neon tunnels inspired by CERN’s accelerators. Your finish line is a head‑on collision.</p>
+          <nav class="download-links" aria-label="Get ALMOST-C">
+            <a class="download android" href="https://play.google.com/store/apps/details?id=it.almostc.game" aria-label="Download ALMOST-C for Android on Google Play, closed beta">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M8.2 12.35 5.75 8.06a.78.78 0 0 1 1.36-.78l2.51 4.37a15.6 15.6 0 0 1 12.76 0l2.51-4.37a.78.78 0 1 1 1.36.78l-2.45 4.29A14.3 14.3 0 0 1 31 24H1a14.3 14.3 0 0 1 7.2-11.65Z"/>
+                <circle cx="9.3" cy="18.2" r="1.37" fill="#080a0b"/><circle cx="22.7" cy="18.2" r="1.37" fill="#080a0b"/>
+              </svg>
+              <span><strong>Android</strong><small>Google Play beta</small></span>
+            </a>
+            <a class="download ios" href="https://apps.apple.com/app/id6849563197" aria-label="Check ALMOST-C availability for iOS on the App Store">
+              <svg width="29" height="32" viewBox="0 0 24 26" fill="currentColor" aria-hidden="true">
+                <path d="M16.9 1.05c.1 1.44-.53 2.86-1.42 3.9-1 1.14-2.3 1.94-3.72 1.82-.15-1.34.55-2.86 1.45-3.82C14.15 1.87 15.76 1.12 16.9 1.05ZM20.9 9.02c-.19.12-2.88 1.72-2.85 5.04.03 3.91 3.42 5.22 3.46 5.24-.03.09-.55 1.88-1.78 3.69-1.1 1.53-2.2 3.07-3.94 3-1.67-.03-2.27-1.02-4.2-1.02-1.98 0-2.56 1.01-4.17 1.04-1.67.07-2.94-1.66-4.04-3.19-2.3-3.29-4.06-9.16-1.73-13.11 1.14-1.98 3.18-3.19 5.39-3.24 1.67-.03 3.24 1.1 4.25 1.1 1.01 0 2.91-1.35 4.87-1.15.82.03 3.12.32 4.74 2.6Z" transform="translate(1 0) scale(.96)"/>
+              </svg>
+              <span><strong>iOS</strong><small>Check availability</small></span>
+            </a>
+          </nav>
+          <p class="beta-note">Android testers, <a href="https://play.google.com/apps/testing/it.almostc.game">join the beta</a> with your invited Google account before installing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="course container" aria-labelledby="course-title">
+      <h2 id="course-title">The race</h2>
+      <p class="course-intro">Each accelerator has two tunnels. Follow the spectrum from red to violet, through tight bends and corkscrews.</p>
+      <div class="stages">
+        <details name="stage" open style="--stage-color:#ff645d">
+          <summary>LINAC4</summary>
+          <div class="stage-copy">
+            <h3>Linear Injection <span>·</span> RF Ramp</h3>
+            <p>Start with a beam of negative hydrogen ions. Line up with the gold chevrons, then swipe up on the left when the timing marker hits green.</p>
+          </div>
+        </details>
+        <details name="stage" style="--stage-color:#ffb443">
+          <summary>Booster</summary>
+          <div class="stage-copy">
+            <h3>Injection Ring <span>·</span> Proton Ramp</h3>
+            <p>As you enter the PS Booster, each ion loses its two electrons. Now you’re steering protons. Keep the beam between the rails as you accelerate through the bends.</p>
+          </div>
+        </details>
+        <details name="stage" style="--stage-color:#83fa7b">
+          <summary>PS</summary>
+          <div class="stage-copy">
+            <h3>Alternating Dipoles <span>·</span> Extraction Curves</h3>
+            <p>Dipole magnets bend the beam through the Proton Synchrotron. Watch the curve ahead. The next turn starts before you’ve straightened out.</p>
+          </div>
+        </details>
+        <details name="stage" style="--stage-color:#58d6ff">
+          <summary>SPS</summary>
+          <div class="stage-copy">
+            <h3>Focusing Array <span>·</span> Extraction Ramp</h3>
+            <p>Quadrupole magnets narrow the corridor in the Super Proton Synchrotron. Leave room on both sides as the long bends tighten.</p>
+          </div>
+        </details>
+        <details name="stage" style="--stage-color:#bc8aff">
+          <summary>LHC</summary>
+          <div class="stage-copy">
+            <h3>Counter-Rotating Orbit <span>·</span> Collision Points</h3>
+            <p>In the Large Hadron Collider, a second beam races toward you. Line up at the crossing and time your pulse to collide. You can finish the race without ever seeing a Higgs signal.</p>
+          </div>
+        </details>
+      </div>
+      <a class="button button-outline" href="/dml/videogames/#almost-c">Back to Videogames</a>
+    </section>
+  </main>
+
+  <footer class="site-footer container"><div class="footer-top"><a href="/dml/#home" class="brand"><img class="brand-mark mobius-symbol" src="/dml/assets/mobius-logo.webp" width="44" height="30" alt="" aria-hidden="true"><span>SUPERVOID<span class="brand-code">.CODE</span></span></a><a href="#main" class="back-top">Back to top <span aria-hidden="true">+</span></a></div><div class="footer-bottom"><span>2026 SUPERVOID.CODE / Supervoid Editions</span></div></footer>
+</body>
+</html>

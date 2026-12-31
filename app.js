@@ -24,14 +24,6 @@ const projectContent = {
       ['The intention', 'Your judgment guides the work.']
     ]
   },
-  supervillained: {
-    category: 'VIDEOGAMES', title: 'SUPERVILLAINED', state: 'In development',
-    description: 'A bullied Maltese seeks dignity in a medieval dream.',
-    details: [
-      ['The world', 'From neighborhood life to the Fourth Crusade.'],
-      ['The craft', 'Author-led storytelling, with images made partly using AI.']
-    ]
-  },
   production: {
     category: 'SHARING EXPERIENCES', title: 'I tell you a story', state: 'Research & development',
     description: 'Means to tell a story. Tools for graphic novels, animation and VFX. Teaching you to use AI just as an advanced Swiss Army knife: don’t lose direction.',

@@ -8,9 +8,10 @@
 .hypersphere-lines{stroke-linecap:round}
 .hypersphere-shells{opacity:.5}
 .hypersphere-meridians,.hypersphere-crossings{transform-origin:400px 400px}
-.hypersphere-meridians{animation:hypersphere-turn 80s linear infinite}
-.hypersphere-crossings{opacity:.6;animation:hypersphere-turn 110s linear reverse infinite}
-.hypersphere[data-paused] *{animation-play-state:paused}
+/* Only the sphere's two rotating groups override the site's reduced-motion reset. */
+.hypersphere-meridians{animation:hypersphere-turn 80s linear infinite!important}
+.hypersphere-crossings{opacity:.6;animation:hypersphere-turn 110s linear reverse infinite!important}
+.hypersphere[data-paused] *{animation-play-state:paused!important}
 .orbit-label{right:12%;bottom:36px;font-size:.75rem}
 @keyframes hypersphere-turn{to{transform:rotate(360deg)}}
 
@@ -64,9 +65,6 @@
   .project-info p{min-height:0}
   .universe-inner{padding-block:48px}
 }
-@media(prefers-reduced-motion:reduce){
-  .hypersphere *{animation:none!important}
-}
 
 /* The uploaded particle video accompanies the ethos text. */
 .approach-feature{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,25vw,340px);align-items:center;gap:40px}
@@ -85,13 +83,11 @@
 }
 
 
-/* Zampanò sits alongside the game title. */
+/* The coding card uses the same Möbius mark and wordmark as the masthead. */
 .project-info .game-card-title{gap:8px}
 .game-card-title>span{white-space:nowrap}
-.zampano-companion{width:40px;height:60px;object-fit:contain;flex-shrink:0;image-rendering:pixelated}
-@media(max-width:560px){
-  .zampano-companion{width:36px;height:54px}
-}
+.game-card-title .mobius-symbol{width:clamp(54px,23%,88px);height:auto;margin-inline:-2% -1%}
+@media(max-width:360px){.project-info #videogames-title{font-size:1.25rem}}
 
 /* Carry the classic black display face into the two section statements. */
 #magazine-title{font-size:clamp(2rem,4vw,3.5rem);line-height:1.05}

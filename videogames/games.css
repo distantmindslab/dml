@@ -1,0 +1,34 @@
+.games-page{padding-block:clamp(2rem,4vw,4rem)}
+.games-page .project-page-title{margin:0 0 clamp(1.75rem,3vw,3rem);font-size:clamp(2rem,6.6vw,6rem)}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem)}
+.game-entry{display:flex;flex-direction:column;align-items:flex-start;position:relative;min-width:0;container-type:inline-size}
+.game-cover{margin:0;width:100%;height:auto;aspect-ratio:16/9;display:block;object-fit:cover}
+.cast{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 104%,#130b24 0%,transparent 55%),
+    repeating-conic-gradient(from 6deg at 50% 67%,#26045633 0deg 8deg,transparent 8deg 18deg),
+    radial-gradient(ellipse at 50% 64%,#ffb666 0%,#ff5089 27%,#9a2c9b 50%,#351e60 78%,#17132f 100%);
+}
+.cast::before,.cast::after{content:'';position:absolute;inset:0;pointer-events:none}
+.cast::before{background:radial-gradient(#13032455 18%,transparent 25%) 0 0/5px 5px}
+.cast::after{background:radial-gradient(ellipse at 50% 90%,#080318cc 0%,transparent 51%)}
+.cast img{position:absolute;height:auto;z-index:1;filter:drop-shadow(0 5px 0 #1e0f3655)}
+.cast .santina{width:27%;bottom:10%;left:10%;transform:rotate(-6deg)}
+.cast .bagnaskiz{width:30%;bottom:10%;right:9%;transform:rotate(6deg)}
+.cast .knight{width:34%;bottom:4%;left:33%}
+.game-label{margin:1.35rem 0 .45rem;font-size:.875rem;letter-spacing:.065em;line-height:1.5;color:var(--mint);font-weight:500}
+#supervillained .game-label{color:#ffbde5}
+.game-entry h2{font:400 clamp(1.5rem,8.6cqi,2.875rem)/1.08 'Lab Display','Arial Black',sans-serif;letter-spacing:-.04em}
+.game-description{margin:.8rem 0 1.15rem;max-width:49ch;font-size:1.0625rem;line-height:1.6;color:#c0c0c7}
+.game-action{display:inline-block;margin-top:auto;padding:.45rem 0;font:500 1rem/1.6 var(--font);color:var(--white);background:none;border:none;border-bottom:1px solid #87878d}
+.game-action::after{content:'';position:absolute;inset:0;z-index:2}
+.game-action:hover,.game-action:focus-visible{color:var(--mint);border-color:currentColor}
+.game-action:focus-visible::after{outline:2px solid var(--mint);outline-offset:6px}
+.games-page .button{margin-top:clamp(2.5rem,5vw,4.5rem)}
+@media(max-width:740px){
+  .game-grid{grid-template-columns:minmax(0,1fr);gap:3.25rem}
+  .games-page .project-page-title{font-size:clamp(1.85rem,10vw,4.25rem)}
+  .game-description{font-size:1rem}
+  .game-label{margin-top:1rem}
+}

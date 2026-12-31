@@ -19,8 +19,8 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
           errors.push(`${response.status()} ${response.url()}`);
         }
       });
-      const projects = ['relativity-render', 'antistasis'];
-      for (const route of ['', 'distant-stories/', 'mag/', 'ethos/', ...projects.map(id => id + '/')]) {
+      const projects = ['videogames', 'relativity-render', 'antistasis'];
+      for (const route of ['', 'distant-stories/', 'mag/', 'ethos/', 'almost-c/', ...projects.map(id => id + '/')]) {
         const response = await page.goto(base + route, { waitUntil: 'networkidle' });
         assert.equal(response.status(), 200, route || 'home');
         await page.evaluate(() => document.fonts.ready);
@@ -47,7 +47,7 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
           const references = page.locator('#essay .stanza .footnote-ref');
           assert.equal(await references.count(), 12);
           await references.first().click();
-          const note = page.getByRole('dialog', { name: 'Footnote 1', exact: true });
+          const note = page.getByRole('dialog', { name: 'Commentary for stanza 1', exact: true });
           assert.equal(await note.isVisible(), true);
           await note.locator('.footnote-close').click();
           assert.equal(await note.isVisible(), false);
@@ -91,6 +91,18 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:3000/dml/').replace(/\/?
         const canonical = await page.locator('meta[property="og:url"]').getAttribute('content');
         assert.equal(canonical, 'https://distantmindslab.github.io/dml/' + id + '/');
         assert.equal(await page.locator('.project-page').isVisible(), true);
+        if (id === 'videogames') {
+          await page.getByRole('link', { name: 'View ALMOST-C' }).click();
+          await page.waitForURL(base + 'almost-c/');
+          const tabs = page.getByRole('tab');
+          assert.deepEqual(await tabs.allTextContents(), ['LINAC4', 'Booster', 'PS', 'SPS', 'LHC']);
+          await tabs.last().click();
+          assert(await page.getByRole('tabpanel', { name: 'LHC' }).isVisible());
+          await page.keyboard.press('ArrowRight');
+          assert(await page.getByRole('tabpanel', { name: 'LINAC4' }).isVisible());
+          await page.getByRole('link', { name: 'Back to Videogames' }).click();
+          await page.waitForURL(base + 'videogames/#almost-c');
+        }
         await page.getByRole('link', { name: 'Back to the lab' }).click();
         await page.waitForURL(base + '#' + id);
       }
